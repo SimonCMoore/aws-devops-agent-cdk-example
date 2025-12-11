@@ -1,6 +1,7 @@
 import * as cdk from 'aws-cdk-lib';
 import { Construct } from 'constructs';
 import * as iam from 'aws-cdk-lib/aws-iam';
+import * as devopsagent from 'aws-cdk-lib/aws-devopsagent';
 
 export class DevOpsAgentStack extends cdk.Stack {
   constructor(scope: Construct, id: string, props?: cdk.StackProps) {
@@ -117,28 +118,22 @@ export class DevOpsAgentStack extends cdk.Stack {
       }
     });
 
-    // 3. Create Agent Space using CloudFormation resource type
-    const agentSpace = new cdk.CfnResource(this, 'MyAgentSpace', {
-      type: 'AWS::DevOpsAgent::AgentSpace',
-      properties: {
-        Name: 'MyAgentSpace',
-        Description: 'AgentSpace for monitoring my application'
-      }
+    // 3. Create Agent Space using proper L1 construct
+    const agentSpace = new devopsagent.CfnAgentSpace(this, 'MyAgentSpace', {
+      name: 'MyCDKAgentSpace',
+      description: 'AgentSpace for monitoring my application using CDK'
     });
 
-    // 4. Associate AWS Account using CloudFormation resource type
-    const awsAssociation = new cdk.CfnResource(this, 'AWSAssociation', {
-      type: 'AWS::DevOpsAgent::Association',
-      properties: {
-        AgentSpaceId: agentSpace.ref,
-        ServiceId: 'aws',
-        Configuration: {
-          Aws: {
-            AssumableRoleArn: agentSpaceRole.roleArn,
-            AccountId: this.account,
-            AccountType: 'monitor',
-            Resources: []
-          }
+    // 4. Associate AWS Account using proper L1 construct
+    const awsAssociation = new devopsagent.CfnAssociation(this, 'AWSAssociation', {
+      agentSpaceId: agentSpace.ref,
+      serviceId: 'aws',
+      configuration: {
+        aws: {
+          assumableRoleArn: agentSpaceRole.roleArn,
+          accountId: this.account,
+          accountType: 'monitor',
+          resources: []
         }
       }
     });
@@ -162,7 +157,7 @@ export class DevOpsAgentStack extends cdk.Stack {
     });
 
     new cdk.CfnOutput(this, 'AssociationId', {
-      value: awsAssociation.getAtt('AssociationId').toString(),
+      value: awsAssociation.attrAssociationId,
       description: 'ID of the AWS Association'
     });
   }
