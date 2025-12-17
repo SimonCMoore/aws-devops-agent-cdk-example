@@ -5,6 +5,9 @@ node_modules
 cdk.out
 cdk.context.json
 
+# Kiro
+.kiro
+
 # Logs
 *.log
 npm-debug.log*

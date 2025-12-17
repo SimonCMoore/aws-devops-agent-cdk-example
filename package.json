@@ -1,6 +1,7 @@
 {
   "name": "aws-devops-agent-cdk",
   "version": "0.1.0",
+  "license": "MIT-0",
   "description": "CDK application for AWS DevOps Agent agentspace and associations",
   "main": "lib/index.js",
   "engines": {

@@ -124,3 +124,7 @@ cdk destroy
 - The stack uses CloudFormation resource types `AWS::DevOpsAgent::AgentSpace` and `AWS::DevOpsAgent::Association`
 - The operator app must be enabled after stack deployment using the provided script
 - Replace placeholder values in the CLI commands with your actual agent space ID from the stack outputs
+
+## License
+
+This library is licensed under the MIT-0 License. See the LICENSE file.
